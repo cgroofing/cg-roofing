@@ -1,0 +1,118 @@
+---
+import '../styles/footer.css';
+
+interface Props {
+    // '' when the footer sits on the homepage (same-page anchors),
+    // '/cg-roofing/' when it sits on any other page.
+    homePrefix?: string;
+    // Where the Contact / Free inspection links land on this page.
+    inspectionHref?: string;
+    // On the standing-seam page the CTA smooth-scrolls via its page script.
+    inspectionScroll?: boolean;
+}
+
+const {
+    homePrefix = '/cg-roofing/',
+    inspectionHref = '/cg-roofing/#cgr-estimate',
+    inspectionScroll = false,
+} = Astro.props;
+
+const scrollTarget = inspectionScroll ? inspectionHref : undefined;
+const year = new Date().getFullYear();
+const mapsUrl =
+    'https://www.google.com/maps/search/?api=1&query=8638+Philips+Hwy+Suite+12+Jacksonville+FL+32256';
+
+const towns = [
+    'Jacksonville',
+    'St. Augustine',
+    'Ponte Vedra',
+    'Fernandina Beach',
+    'Orange Park',
+    'Gainesville',
+    'Orlando',
+    'Tampa',
+];
+---
+
+<footer class="cgp-footer">
+    <img
+        class="cgp-footer-lion"
+        src="/cg-roofing/images/footer-lion.png"
+        alt=""
+        aria-hidden="true"
+        width="298"
+        height="302"
+        loading="lazy"
+    />
+    <div class="cgp-wrap">
+        <div class="cgp-footer-masthead">
+            <a class="cgp-foot-logo" href="/cg-roofing/" aria-label="CG Roofing and Waterproofing, LLC, home">
+                <img
+                    src="/cg-roofing/images/logo-white.png"
+                    alt="CG Roofing and Waterproofing, LLC"
+                    width="1210"
+                    height="313"
+                    loading="lazy"
+                />
+            </a>
+            <div class="cgp-footer-call">
+                <a class="cgp-foot-phone" href="tel:+19046097180">(904) 609-7180</a>
+                <a class="cgp-foot-contact-btn" href={inspectionHref} data-scroll={scrollTarget}>Contact</a>
+            </div>
+        </div>
+        <p class="cgp-footer-statement">
+            Roofing for custom homes and commercial properties across Northeast and Central Florida.
+        </p>
+        <div class="cgp-footer-groups">
+            <div class="cgp-footer-group">
+                <h4>Visit</h4>
+                <p class="cgp-foot-address">8638 Philips Hwy, Suite 12<br />Jacksonville, FL 32256</p>
+                <a class="cgp-foot-directions" href={mapsUrl} target="_blank" rel="noopener">Get directions</a>
+            </div>
+            <div class="cgp-footer-group">
+                <h4>Roofing</h4>
+                <ul>
+                    <li><a href={`${homePrefix}#cgr-systems`}>Roof systems</a></li>
+                    <li><a href={`${homePrefix}#cgr-projects`}>Recent projects</a></li>
+                    <li><a href={`${homePrefix}#cgr-process`}>Our process</a></li>
+                    <li><a href={`${homePrefix}#cgr-financing`}>Financing &amp; value</a></li>
+                </ul>
+            </div>
+            <div class="cgp-footer-group">
+                <h4>Company</h4>
+                <ul>
+                    <li><a href={`${homePrefix}#cgr-team`}>Meet the team</a></li>
+                    <li><a href={`${homePrefix}#cgr-reviews`}>Reviews</a></li>
+                    <li><a href={inspectionHref} data-scroll={scrollTarget}>Free inspection</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="cgp-footer-towns">
+            <span class="cgp-mono cgp-footer-towns-label">Service Areas</span>
+            <nav class="cgp-town-index" aria-label="Service areas">
+                {
+                    towns.map((town, i) => (
+                        <a class="cgp-town" href="#">
+                            <span class="cgp-town-num" aria-hidden="true">
+                                {String(i + 1).padStart(2, '0')}
+                            </span>
+                            <span>{town}</span>
+                        </a>
+                    ))
+                }
+            </nav>
+        </div>
+    </div>
+    <div class="cgp-footer-strip">
+        <div class="cgp-wrap cgp-footer-bottom">
+            <span>&copy; <span id="cgp-year">{year}</span> CG Roofing &amp; Waterproofing, LLC</span>
+            <div class="cgp-foot-bottom-right">
+                <span>Bonded &middot; Licensed &middot; Insured</span>
+                <span class="cgp-foot-divider" aria-hidden="true"></span>
+                <a href="#">Privacy</a>
+                <a href="#">Accessibility</a>
+            </div>
+        </div>
+    </div>
+</footer>
