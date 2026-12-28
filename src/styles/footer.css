@@ -1,0 +1,84 @@
+/* Shared site footer (town-index design from the standing-seam prototype).
+   Rendered by src/components/Footer.astro on every page. Variables and base
+   rules are defined on .cgp-footer itself so the footer looks identical
+   inside the homepage's .cgr-page and the seam page's .cgp wrapper. */
+.cgp-footer{
+  --ink:#001621; --green:#009845; --green-strong:#007837;
+  --on-dark:#ffffff; --on-dark-muted:#ffffffbd;
+  font-family:Archivo,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:17px; line-height:1.6; -webkit-font-smoothing:antialiased;
+}
+.cgp-footer, .cgp-footer *, .cgp-footer *::before, .cgp-footer *::after{ box-sizing:border-box; }
+.cgp-footer .cgp-wrap{ max-width:1240px; margin:0 auto; padding:0 24px; }
+.cgp-footer .cgp-mono{ font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.72rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; }
+
+/* ---------- Footer — town index ---------- */
+      .cgp-footer{ background:#001621; color:var(--on-dark-muted); padding:64px 0 0; position:relative; overflow:hidden; }
+      .cgp-footer > .cgp-wrap{ position:relative; z-index:1; }
+      /* Lion mark watermark: oversized, faint, cropped at the footer's right edge */
+      .cgp-footer .cgp-footer-lion{ position:absolute; top:-96px; right:-124px; width:580px; max-width:none; height:auto; opacity:.08; pointer-events:none; }
+      /* Masthead row: logo left, big phone + Contact right, hairline under */
+      .cgp-footer-masthead{ display:flex; align-items:center; justify-content:space-between; gap:20px 44px; flex-wrap:wrap; padding-bottom:30px; border-bottom:1px solid rgba(255,255,255,.16); }
+      .cgp-foot-logo{ display:inline-block; line-height:0; text-decoration:none; }
+      .cgp-foot-logo img{ width:198px; max-width:100%; height:auto; }
+      .cgp-footer-call{ display:flex; align-items:center; gap:14px 26px; flex-wrap:wrap; }
+      .cgp-footer a.cgp-foot-phone{ display:inline-flex; align-items:center; min-height:52px; color:#ffffff; opacity:1; font-size:clamp(1.7rem,3.4vw,2.55rem); font-weight:800; line-height:1.05; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; transition:color .25s ease; }
+      .cgp-footer a.cgp-foot-phone:hover{ color:var(--green); }
+      .cgp-footer .cgp-foot-contact-btn{ display:inline-flex; align-items:center; justify-content:center; padding:10px 24px; min-height:46px; background:transparent; color:#fff; border:2px solid #fff; border-radius:10px; font-weight:600; font-size:.96rem; text-decoration:none; transition:background .2s ease,color .2s ease,border-color .2s ease; }
+      .cgp-footer .cgp-foot-contact-btn:hover, .cgp-footer .cgp-foot-contact-btn:focus-visible{ background:#fff; color:#001621; border-color:#fff; }
+      /* Statement line — padding (not margin) so the gap below the masthead
+         divider cannot collapse, and the selector outranks the .cgp p reset */
+      .cgp-footer p.cgp-footer-statement{ margin-top:0; padding-top:72px; max-width:760px; color:#fff; font-size:clamp(1.42rem,2.6vw,2rem); font-weight:700; line-height:1.3; letter-spacing:-.015em; }
+      /* Link groups, split by vertical hairlines, labels in brand green caps */
+      .cgp-footer-groups{ display:grid; grid-template-columns:1.15fr .85fr .85fr; gap:28px; margin-top:72px; }
+      .cgp-footer-group{ min-width:0; }
+      .cgp-footer-group + .cgp-footer-group{ border-left:1px solid rgba(255,255,255,.14); padding-left:28px; }
+      .cgp-foot-address{ color:var(--on-dark-muted); font-size:.98rem; line-height:1.55; }
+      .cgp-foot-directions{ display:inline-flex; align-items:center; min-height:32px; margin-top:12px; color:var(--on-dark-muted); text-decoration:none; border-bottom:1px solid rgba(255,255,255,.35); padding-bottom:1px; transition:color .25s ease,border-color .25s ease; }
+      .cgp-foot-directions:hover{ color:#fff; border-color:#fff; }
+      .cgp-footer h4{ color:var(--green); font-family:"IBM Plex Mono",monospace; font-size:.7rem; font-weight:600; letter-spacing:.14em; text-transform:uppercase; margin:0 0 14px; }
+      .cgp-footer ul{ list-style:none; margin:0; padding:0; display:grid; gap:2px; }
+      .cgp-footer li{ font-size:.95rem; }
+      .cgp-footer li a{ display:inline-flex; align-items:center; min-height:36px; font-size:.95rem; color:var(--on-dark-muted); text-decoration:none; transition:color .25s ease; }
+      .cgp-footer li a:hover{ color:#fff; }
+      /* Service areas — the centrepiece */
+      .cgp-footer-towns{ margin-top:52px; padding:38px 0 52px; border-top:1px solid rgba(255,255,255,.13); }
+      .cgp-footer-towns-label{ display:block; color:rgba(255,255,255,.62); margin-bottom:20px; }
+      .cgp-town-index{ display:grid; grid-template-columns:1fr 1fr; grid-template-rows:repeat(4,auto); grid-auto-flow:column; column-gap:56px; }
+      .cgp-town, .cgp-footer a.cgp-town{ display:flex; align-items:baseline; gap:16px; padding:17px 2px 17px 0; border-bottom:1px solid rgba(255,255,255,.16); color:#ffffff; opacity:1; font-size:clamp(1.6rem,2.85vw,2.5rem); font-weight:800; line-height:1.15; letter-spacing:-.02em; text-decoration:none; white-space:nowrap; transition:color .25s ease,border-color .25s ease; }
+      .cgp-footer a.cgp-town:hover, .cgp-footer a.cgp-town:focus-visible, .cgp-town:hover, .cgp-town:focus-visible{ color:var(--green); opacity:1; }
+      .cgp-footer a.cgp-town:focus-visible, .cgp-town:focus-visible{ outline:2px solid var(--green); outline-offset:4px; border-radius:4px; }
+      .cgp-town-num{ flex:none; width:28px; font-family:"IBM Plex Mono",ui-monospace,monospace; font-size:.78rem; font-weight:600; letter-spacing:.1em; color:var(--green); }
+      @media (max-width:720px){
+        .cgp-town-index{ grid-template-columns:1fr; grid-template-rows:none; grid-auto-flow:row; column-gap:0; }
+        .cgp-town, .cgp-footer a.cgp-town{ white-space:normal; }
+      }
+      /* Legal strip */
+      .cgp-footer-strip{ background:#ffffff; border-top:1px solid rgba(0,22,33,.12); position:relative; z-index:1; }
+      .cgp-footer-bottom{ padding-top:20px; padding-bottom:20px; display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:8px 40px; font-size:.86rem; color:var(--ink); }
+      .cgp-foot-bottom-right{ display:flex; flex-wrap:wrap; justify-content:flex-end; align-items:center; gap:6px 26px; text-align:right; }
+      .cgp-foot-bottom-right a{ display:inline-flex; align-items:center; min-height:32px; color:inherit; text-decoration:none; transition:color .25s ease; }
+      .cgp-foot-bottom-right a:hover{ color:var(--green-strong); }
+      .cgp-foot-divider{ flex:none; width:1px; height:16px; background:rgba(0,22,33,.28); }
+      @media (max-width:900px){
+        .cgp-footer-groups{ grid-template-columns:1fr; gap:0; margin-top:56px; }
+        .cgp-footer-group{ padding:22px 0; border-top:1px solid rgba(255,255,255,.14); }
+        .cgp-footer-group:first-child{ border-top:none; padding-top:0; }
+        .cgp-footer-group + .cgp-footer-group{ border-left:none; padding-left:0; }
+        .cgp-footer .cgp-footer-lion{ width:440px; right:-150px; top:-60px; opacity:.07; }
+      }
+      @media (max-width:860px){
+        .cgp-footer-bottom{ flex-direction:column; align-items:flex-start; padding-bottom:calc(20px + 76px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px))); }
+        .cgp-foot-bottom-right{ justify-content:flex-start; text-align:left; }
+      }
+      @media (max-width:560px){
+        .cgp-footer{ padding-top:52px; }
+        .cgp-footer-masthead{ padding-bottom:24px; }
+        .cgp-footer p.cgp-footer-statement{ margin-top:0; padding-top:64px; }
+        .cgp-footer .cgp-footer-lion{ width:360px; right:-160px; top:-44px; }
+        .cgp-footer-towns{ margin-top:40px; padding:32px 0 40px; }
+        .cgp-town, .cgp-footer a.cgp-town{ font-size:1.95rem; line-height:1.15; padding:15px 2px 15px 0; white-space:normal; }
+        .cgp-foot-bottom-right{ flex-direction:column; align-items:flex-start; gap:2px; }
+        .cgp-foot-divider{ display:none; }
+      }
+      
